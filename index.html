@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A learning portfolio in Building and Enhancing New Literacies Across the Curriculum.">
+  <title>Beyond Reading &amp; Writing | Learning Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="content.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body id="top" data-page="home">
+
+  <header class="site-header">
+    <div class="nav-inner wrap">
+      <a class="brand" href="#top">Learning Portfolio</a>
+      <nav aria-label="Main navigation">
+        <a href="#introduction">Introduction</a><a href="#works">Sample Works</a><a href="#literacies">Literacies</a><a href="#reflection">Reflection</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">EDBUIL 1 &nbsp; / &nbsp; Academic portfolio</p>
+          <h1 id="hero-title">Beyond Reading<br><em>&amp; Writing.</em></h1>
+          <p class="hero-subtitle" data-profile="subtitle"></p>
+          <span class="hero-rule"></span>
+          <p class="hero-school" data-profile="school"></p>
+        </div>
+      </div>
+    </section>
+    <div class="profile-strip">
+      <div class="wrap profile-grid">
+        <div><span>Prepared by</span><strong data-profile="student"></strong></div>
+        <div><span>Program</span><strong data-profile="program"></strong></div>
+        <div><span>Submitted to</span><strong data-profile="instructor"></strong></div>
+        <div><span>Academic year</span><strong data-profile="year"></strong></div>
+      </div>
+    </div>
+    <section id="introduction" class="section wrap intro-layout">
+      <div class="section-heading"><p class="eyebrow">01 / About this portfolio</p><h2>Introduction</h2><span class="heading-rule"></span></div>
+      <div id="intro-text" class="prose"></div>
+    </section>
+    <section id="works" class="section section-tinted">
+      <div class="wrap">
+        <div class="section-heading"><p class="eyebrow">02 / Coursework</p><h2>Sample Works</h2><span class="heading-rule"></span><p>A collection of projects and learning outputs that put new literacies into practice.</p></div>
+        <div id="work-grid" class="work-grid"></div>
+      </div>
+    </section>
+    <section id="literacies" class="section wrap">
+      <div class="section-heading"><p class="eyebrow">03 / Learning activities</p><h2>Literacy Activities</h2><span class="heading-rule"></span><p>Explore eight practical student activities, each with instructions, an expected output, and a 50-point grading rubric.</p></div>
+      <div id="literacy-grid" class="literacy-grid"></div>
+    </section>
+    <section id="reflection" class="section reflection-section">
+      <div class="wrap reflection-layout">
+        <div><p class="eyebrow">04 / Personal insights</p><h2>Reflection Paper</h2><span class="heading-rule"></span><p>Looking back on my learning journey, my experiences, and how these literacies will guide me as a future educator.</p><a class="button button-light" href="detail.html?type=reflection">Read reflection <span aria-hidden="true">→</span></a></div>
+        <div class="reflection-quote"><span aria-hidden="true">“</span><p id="reflection-quote"></p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><div><strong>Beyond Reading &amp; Writing</strong><p><span data-profile="student"></span> · <span data-profile="year"></span></p></div><a class="button button-light" href="#top">Back to top ↑</a></div></footer>
+  <noscript><p class="wrap">Please enable JavaScript to display the portfolio content.</p></noscript>
+</body>
+</html>

@@ -113,3 +113,98 @@ function renderDetail() {
 document.querySelectorAll('[data-profile]').forEach(el => { el.textContent = data.profile[el.dataset.profile] || ''; });
 if (document.body.dataset.page === 'home') renderHome();
 else renderDetail();
+
+// 4. Progressive enhancement
+function initializeMotion() {
+  if (!window.matchMedia) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches) return;
+
+  const home = document.body.dataset.page === 'home';
+  const nearTop = !location.hash && window.scrollY < 40;
+  const profiles = [...document.querySelectorAll('.profile-grid > div')];
+  if (nearTop) {
+    document.body.classList.add('motion-entry');
+    profiles.forEach((el, i) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('motion-profile');
+        el.style.setProperty('--entry-delay', `${240 + i * 60}ms`);
+      }
+    });
+  }
+  if (!('IntersectionObserver' in window)) return;
+
+  const pending = new Set();
+  let observer;
+  function reveal(el, animate = true) {
+    if (!pending.has(el)) return;
+    pending.delete(el);
+    observer.unobserve(el);
+    el.classList.remove('motion-pending');
+    if (animate && !reducedMotion.matches) el.classList.add('motion-revealed');
+  }
+  observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) reveal(entry.target);
+    }
+  }, { rootMargin: '0px 0px 36px 0px', threshold: 0 });
+
+  function watch(el, delay = 0) {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 36 || el.classList.contains('motion-profile')) return;
+    el.style.setProperty('--reveal-delay', `${delay}ms`);
+    pending.add(el);
+    el.classList.add('motion-pending');
+    observer.observe(el);
+  }
+  function watchGroup(selector, step = 60, maxDelay = 180) {
+    document.querySelectorAll(selector).forEach((el, i) => watch(el, Math.min(i * step, maxDelay)));
+  }
+  function watchGrid(selector) {
+    const grid = document.querySelector(selector);
+    if (!grid) return;
+    let rowTop = -Infinity, column = 0;
+    [...grid.children].forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (Math.abs(top - rowTop) > 4) { rowTop = top; column = 0; }
+      watch(el, Math.min(column++ * 65, 195));
+    });
+  }
+
+  if (home) {
+    watchGroup('.profile-grid > div');
+    watchGroup('.section-heading', 0);
+    watchGroup('#intro-text > p', 70);
+    watchGrid('#work-grid');
+    watchGrid('#literacy-grid');
+    watchGroup('.reflection-layout > div', 90);
+  } else {
+    watchGroup('.detail-wrap > .tags, .detail-wrap > .detail-photo, .detail-wrap > .detail-section, .detail-wrap > .attachment, .detail-wrap > .attachment-links', 0);
+    watchGroup('.detail-wrap > .prose > p', 55, 110);
+  }
+
+  document.addEventListener('focusin', event => {
+    const el = event.target.closest('.motion-pending, .motion-revealed');
+    if (!el) return;
+    reveal(el, false);
+    el.classList.remove('motion-revealed');
+  });
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    document.body.classList.remove('motion-entry');
+    pending.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) reveal(el, false);
+    });
+  });
+  function stopMotion(event) {
+    if (!event.matches) return;
+    document.body.classList.remove('motion-entry');
+    pending.forEach(el => reveal(el, false));
+    observer.disconnect();
+    document.querySelectorAll('.motion-revealed').forEach(el => el.classList.remove('motion-revealed'));
+  }
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', stopMotion);
+  else if (reducedMotion.addListener) reducedMotion.addListener(stopMotion);
+}
+initializeMotion();

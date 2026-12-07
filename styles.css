@@ -170,3 +170,95 @@ tr:nth-child(even) td { background: #edf4fc; }
     border: none;
     border-radius: 8px;
 }
+/* 10. PORTFOLIO MOTION & MICRO-INTERACTIONS */
+:root {
+  --motion-ease: cubic-bezier(.2, .75, .25, 1);
+  --motion-duration: 620ms;
+}
+
+@keyframes portfolio-rise {
+  from { opacity: 0; translate: 0 20px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes portfolio-rule {
+  from { opacity: 0; scale: 0 1; }
+  to   { opacity: 1; scale: 1 1; }
+}
+
+/* Navigation and hover effects */
+nav a { position: relative; }
+nav a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -5px;
+  height: 2px; background: var(--slate); border-radius: 2px;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 220ms var(--motion-ease);
+  pointer-events: none;
+}
+nav a:hover { text-decoration: none; }
+nav a:hover::after, nav a:focus-visible::after { transform: scaleX(1); }
+.card {
+  transition: transform 280ms var(--motion-ease), box-shadow 280ms ease, border-color 280ms ease;
+}
+.card-cover img { transition: transform 550ms var(--motion-ease); }
+.card-cover svg, .literacy-icon, .card-arrow, .button span {
+  transition: transform 280ms var(--motion-ease), background-color 280ms ease, color 280ms ease;
+}
+.button { transition: transform 240ms var(--motion-ease), box-shadow 240ms ease, background-color 240ms ease; }
+.card:focus-visible { border-color: var(--slate); }
+.card:focus-visible .card-arrow { transform: translateX(2px); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px #03274219; }
+  .work-card:hover .card-cover img { transform: scale(1.055); }
+  .work-card:hover .card-cover svg { transform: scale(1.08); }
+  .literacy-card:hover .literacy-icon { transform: translateY(-3px); background: var(--navy); color: var(--paper); }
+  .card:hover .card-arrow { transform: translateX(3px); }
+  .button:hover { transform: translateY(-2px); box-shadow: 0 5px 12px #03274226; text-decoration: none; }
+  .button:hover span { transform: translateX(3px); }
+}
+@media (hover: none) {
+  .card:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page entrance */
+  .motion-entry .hero-copy > *,
+  .motion-entry .detail-hero .wrap > *,
+  .motion-entry .profile-grid > .motion-profile {
+    animation: portfolio-rise var(--motion-duration) var(--motion-ease) var(--entry-delay, 0ms) backwards;
+  }
+  .motion-entry .hero-copy .eyebrow, .motion-entry .detail-hero .eyebrow { --entry-delay: 30ms; }
+  .motion-entry .hero h1, .motion-entry .detail-hero h1 { --entry-delay: 120ms; }
+  .motion-entry .hero-subtitle, .motion-entry .detail-hero h1 + p { --entry-delay: 210ms; }
+  .motion-entry .hero-school { --entry-delay: 350ms; }
+  .motion-entry .hero-rule {
+    transform-origin: left center;
+    animation: portfolio-rule 550ms var(--motion-ease) 280ms backwards;
+  }
+
+  .motion-pending { opacity: 0; translate: 0 20px; }
+  .motion-revealed {
+    animation: portfolio-rise var(--motion-duration) var(--motion-ease) var(--reveal-delay, 0ms) backwards;
+  }
+
+  .motion-pending:focus-within, .motion-revealed:focus-within {
+    opacity: 1; translate: none; animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  :root { --motion-duration: 480ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .motion-pending, .motion-revealed { opacity: 1; translate: none; animation: none; }
+  .card, .card-cover img, .card-cover svg, .literacy-icon, .card-arrow, .button, .button span, nav a::after { transition: none; }
+  .card:hover, .work-card:hover .card-cover img, .work-card:hover .card-cover svg,
+  .literacy-card:hover .literacy-icon, .card:hover .card-arrow,
+  .card:focus-visible .card-arrow, .button:hover, .button:hover span { transform: none; }
+}
+@media print {
+  .motion-pending, .motion-revealed, .motion-entry .hero-copy > *,
+  .motion-entry .detail-hero .wrap > *, .motion-entry .profile-grid > .motion-profile {
+    opacity: 1 !important; translate: none !important; scale: none !important; animation: none !important;
+  }
+}
